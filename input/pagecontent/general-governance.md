@@ -116,6 +116,7 @@ If a resource includes a base-64-encoded attachment, this **SHALL NOT** be inclu
 * The Narrative Text **SHALL NOT** include base-64-encoded attachments.
 * If a resource contains extra information beyond the MedCom standard, this **SHALL** be included in the narrative.
 * The narrative **SHALL** use Danish clinical terminology or recognized Danish display texts if such exist, and it **SHALL** also include the corresponding English text to ensure international readability.
+* All timestamps in the narrative SHALL be presented in Danish local time, without for example time zone offsets or UTC (Zulu) notation.
 
 #### Links for Narrative Text
 {: #links-for-narrative-text}
