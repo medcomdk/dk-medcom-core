@@ -38,6 +38,20 @@ Vendors **SHALL** maintain logs for troubleshooting.
 - [LinuxForHealth](https://linuxforhealth.github.io/FHIR/guides/FHIRValidationGuide/)
 - [AidBox – FHIR Schema Validator](https://www.health-samurai.io/docs/aidbox/modules/profiling-and-validation/fhir-schema-validator)
 
+### Conversion between FHIR JSON and XML
+FHIR Bundles can be generated in either JSON or XML, and conversion between these formats may be necessary depending on the system's requirements and capabilities.
+
+MedCom recommends using recognised FHIR-specific conversion tools or libraries that support the applicable FHIR version. Online conversion tools or services **SHALL NOT** be used for personal data.
+
+Examples of tools and libraries supporting local conversion:
+
+- [HL7 FHIR Validator CLI](https://github.com/hapifhir/org.hl7.fhir.core/releases/latest)
+- [HAPI FHIR – Parsing and Serializing](https://hapifhir.io/hapi-fhir/docs/model/parsers.html)
+- [Firely .NET SDK – Parsing and Serialization](https://docs.fire.ly/projects/Firely-NET-SDK/en/latest/parsing/introduction.html)
+
+These references are for guidance only. The vendor remains responsible for secure and correct conversion, regardless of the chosen solution.
+
+For further information, see the [HL7 FHIR R4 specification – JSON](https://hl7.org/fhir/R4/json.html) and the [HL7 FHIR R4 specification – XML](https://hl7.org/fhir/R4/xml.html).
 
 ## FHIR Messaging - Validation Governance
 {: #fhir-messaging-validation-governance}
