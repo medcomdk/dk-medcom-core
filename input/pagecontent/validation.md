@@ -18,9 +18,9 @@ You can read more about FHIR validation in general on HL7 FHIR’s official web 
 ## Validation in Vendor Systems
 {: #validation-in-vendor-systems}
 
-Vendors **SHALL** implement FHIR validation as part of their own solutions and apply it in production environments to ensure continuous conformance with MedCom’s FHIR standards.
+Vendors **SHALL** implement validation as part of their own solutions and apply it in production environments to ensure continuous conformance with MedCom’s FHIR standards.
 
-Vendors **SHALL** use a FHIR validator that is based on an officially maintained HL7 FHIR implementation. The selected validator **SHALL** be capable of validating resources against all required Implementation Guides, including profiles, extensions, and terminology bindings. MedCom does not recommend a specific solution.
+Vendors **SHOULD** use a FHIR validator (strongly recommended) that is based on an officially maintained HL7 FHIR implementation. If an alternative validation solution is used, vendors **SHALL** be able to demonstrate that the chosen solution fulfils the validation requirements. The validation method **SHALL** be capable of validating resources against all required Implementation Guides, including profiles, extensions, and terminology bindings. MedCom does not recommend a specific solution.
 
 The list below shows examples of FHIR validators commonly used in the international community. The list is provided for guidance only, to help vendors identify tools suitable for their own technical environment. MedCom has not tested these validators and cannot guarantee their behaviour. MedCom encourages vendors to contact FHIR@medcom.dk with comments or suggestions regarding the list.
 
@@ -38,6 +38,20 @@ Vendors **SHALL** maintain logs for troubleshooting.
 - [LinuxForHealth](https://linuxforhealth.github.io/FHIR/guides/FHIRValidationGuide/)
 - [AidBox – FHIR Schema Validator](https://www.health-samurai.io/docs/aidbox/modules/profiling-and-validation/fhir-schema-validator)
 
+### Conversion between FHIR JSON and XML
+FHIR Bundles can be generated in either JSON or XML, and conversion between these formats may be necessary depending on the system's requirements and capabilities.
+
+MedCom recommends using recognised FHIR-specific conversion tools or libraries that support the applicable FHIR version. Online conversion tools or services **SHALL NOT** be used for personal data.
+
+Examples of tools and libraries supporting local conversion:
+
+- [HL7 FHIR Validator CLI](https://github.com/hapifhir/org.hl7.fhir.core/releases/latest)
+- [HAPI FHIR – Parsing and Serializing](https://hapifhir.io/hapi-fhir/docs/model/parsers.html)
+- [Firely .NET SDK – Parsing and Serialization](https://docs.fire.ly/projects/Firely-NET-SDK/en/latest/parsing/introduction.html)
+
+These references are for guidance only. The vendor remains responsible for secure and correct conversion, regardless of the chosen solution.
+
+For further information, see the [HL7 FHIR R4 specification – JSON](https://hl7.org/fhir/R4/json.html) and the [HL7 FHIR R4 specification – XML](https://hl7.org/fhir/R4/xml.html).
 
 ## FHIR Messaging - Validation Governance
 {: #fhir-messaging-validation-governance}
@@ -49,12 +63,12 @@ Please see [MedCom Messaging IG](https://medcomfhir.dk/ig/messaging/validation-g
 
 
 This governance applies to MedCom FHIR Documents exchanged through the current national document-sharing infrastructure, which is based on IHE XDS.
-The existing infrastructure does not perform FHIR validation today. Until the infrastructure is updated to support FHIR-native operations in the future, vendors **SHALL** ensure that all FHIR documents are valid.
+The existing infrastructure does not perform FHIR validation today, therefore **SHALL** vendors ensure that all FHIR documents delivered to the infrastructure are valid.
 
 ### Document source validation
 {: #document-source-validation}
 
-* The document source SHALL provide valid FHIR documents according to the relevant FHIR Implementation Guide(s) (IG) to the national infrastructure.
+* The document source **SHALL** provide valid FHIR documents according to the relevant FHIR Implementation Guide(s) (IG) to the national infrastructure.
 * Documents that are not valid **SHALL NOT** be submitted.
   * In cases where the document source is unable to produce a conformant FHIR document, the document source **SHALL** prevent transmission, **SHALL** log the validation failure, **SHALL** perform internal escalation and troubleshooting, and can seek guidance from MedCom if the issue cannot be resolved locally.
   * On-demand documents: If the document source is unable to produce a conformant document, the document source **SHALL** return an error response. In the current IHE XDS-based infrastructure, the document source **SHALL** return an IHE-compliant error response structured in accordance with ITI-43 Retrieve Document Set (IHE ITI Technical Framework, Volume 3).
