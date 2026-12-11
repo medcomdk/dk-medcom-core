@@ -18,9 +18,9 @@ You can read more about FHIR validation in general on HL7 FHIR’s official web 
 ## Validation in Vendor Systems
 {: #validation-in-vendor-systems}
 
-Vendors **SHALL** implement FHIR validation as part of their own solutions and apply it in production environments to ensure continuous conformance with MedCom’s FHIR standards.
+Vendors **SHALL** implement validation as part of their own solutions and apply it in production environments to ensure continuous conformance with MedCom’s FHIR standards.
 
-Vendors **SHALL** use a FHIR validator that is based on an officially maintained HL7 FHIR implementation. The selected validator **SHALL** be capable of validating resources against all required Implementation Guides, including profiles, extensions, and terminology bindings. MedCom does not recommend a specific solution.
+Vendors **SHOULD** use a FHIR validator (strongly recommednded) that is based on an officially maintained HL7 FHIR implementation. If an alternative validation solution is used, vendors **SHALL** be able to demonstrate that the chosen solution fulfils the validation requirements. The validation method **SHALL** be capable of validating resources against all required Implementation Guides, including profiles, extensions, and terminology bindings. MedCom does not recommend a specific solution.
 
 The list below shows examples of FHIR validators commonly used in the international community. The list is provided for guidance only, to help vendors identify tools suitable for their own technical environment. MedCom has not tested these validators and cannot guarantee their behaviour. MedCom encourages vendors to contact FHIR@medcom.dk with comments or suggestions regarding the list.
 
